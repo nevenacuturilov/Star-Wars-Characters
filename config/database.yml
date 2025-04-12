@@ -2,8 +2,9 @@ default: &default
   adapter: postgresql
   encoding: unicode
   pool: 5
-  username: cuturilovnevena
-  password: password
+  username: <%= ENV['DATABASE_USERNAME'] %>
+  password: <%= ENV['DATABASE_PASSWORD'] %>
+  host: <%= ENV['DATABASE_HOST'] %>
 
 production:
   <<: *default
@@ -12,7 +13,6 @@ production:
 development:
   <<: *default
   database: development_database
-  host: 'localhost'
 
 test:
   <<: *default
