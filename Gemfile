@@ -46,6 +46,9 @@ gem "devise"
 # Simplifies making HTTP requests in Rails applications
 gem "httparty"
 
+# Pagination library for Ruby on Rails applications
+gem 'kaminari'
+
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"

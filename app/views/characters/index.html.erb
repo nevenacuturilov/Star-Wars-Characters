@@ -1,5 +1,15 @@
-<h1>Characters page</h1>
-
 <p>Welcome <%= current_user.email %></p>
 <%= link_to "Sign out", destroy_user_session_path, data: { turbo_method: :delete } %>
 <%= link_to "Populate", populate_characters_path if current_user.admin && !Character.exists? %>
+
+<h1>Characters page</h1>
+
+<% @characters.each do |character| %>
+  <p>Name: <%= character.name %></p>
+  <p>Gender: <%= character.gender %></p>
+  <p>Planet: <%= character.planet %></p>
+  <p>Films: <%= character.films %></p>
+  <br />
+<% end %>
+
+<%= paginate @characters %>
