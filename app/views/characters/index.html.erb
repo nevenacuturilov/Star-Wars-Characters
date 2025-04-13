@@ -9,6 +9,7 @@
   <p>Gender: <%= character.gender %></p>
   <p>Planet: <%= character.planet %></p>
   <p>Films: <%= character.films %></p>
+  <p><%= link_to 'Delete', character_path(character), data: { turbo_method: :delete } if current_user.admin %></p>
   <br />
 <% end %>
 
