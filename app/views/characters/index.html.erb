@@ -10,6 +10,7 @@
   <p>Planet: <%= character.planet %></p>
   <p>Films: <%= character.films %></p>
   <p><%= link_to 'Delete', character_path(character), data: { turbo_method: :delete } if current_user.admin %></p>
+  <p><%= link_to 'See details', character_path(character) %></p>
   <br />
 <% end %>
 
