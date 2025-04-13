@@ -10,4 +10,12 @@
 <p>Films: <%= @character.films %></p>
 <p><%= link_to 'Delete', character_path(@character), data: { turbo_method: :delete } if current_user.admin %></p>
 
+<% if @character.votes.exists? %>
+  <p>Votes</p>
+
+  <% @character.votes.each do |vote| %>
+    <p><%= vote.value %> by <%= vote.user.username %></p>
+  <% end %>
+<% end %>
+
 <p><%= link_to 'Go back', characters_path %></p>
