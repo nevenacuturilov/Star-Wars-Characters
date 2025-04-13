@@ -1,5 +1,6 @@
 class CharactersController < ApplicationController
-  def index  
+  def index
+    @characters = Character.all
   end
 
   def populate
