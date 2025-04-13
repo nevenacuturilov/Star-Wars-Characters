@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   devise_for :users, controllers: { sessions: 'users/sessions', registrations: 'users/registrations' }
 
-  resources :characters, only: [:index, :destroy] do
+  resources :characters, only: [:index, :show, :destroy] do
     get "populate", on: :collection
   end
   
