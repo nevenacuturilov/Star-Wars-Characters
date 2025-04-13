@@ -1,0 +1,4 @@
+<h1>Characters page</h1>
+
+<p>Welcome <%= current_user.email %></p>
+<%= link_to "Sign out", destroy_user_session_path, data: { turbo_method: :delete } %>
