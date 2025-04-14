@@ -44,7 +44,7 @@ class VotesController < ApplicationController
   private
 
   def vote_params
-    params.require(:vote).permit(:value)
+    params.require(:vote).permit(:value, :comment)
   end
 
   def set_character

@@ -1,5 +1,18 @@
 <%= turbo_frame_tag dom_id(vote) do %>
-  <p><%= vote.value %> by <%= vote.user.username %></p>
+  <% if vote.value.present? || vote.comment.present? %>
+    <p>By <%= vote.user.username %></p>
+  <% end %>
+  
+  <% if vote.value.present? %>
+    <p>Vote:</p>
+    <p><%= vote.value %> 
+  <% end %>
+
+  <% if vote.comment.present? %>
+    <p>Comment:</p>
+    <%= vote.comment %>
+  <% end %>
+
   <p><%= link_to 'Edit', edit_character_vote_path(@character, vote) %></p>
   <p><%= link_to 'Delete vote', character_vote_path(@character, vote), data: { turbo_method: :delete } %></p>
 <% end %>
