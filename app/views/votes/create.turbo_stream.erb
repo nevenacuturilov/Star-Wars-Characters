@@ -1,0 +1,9 @@
+<%= turbo_stream.append "votes" do %>
+  <%= render @vote %>
+<% end %>
+
+<%= turbo_stream.replace "new_vote" do %>
+  <p><%= render "/votes/link", character: @character %></p>
+<% end %>
+
+<%= turbo_stream.remove "none" %>
