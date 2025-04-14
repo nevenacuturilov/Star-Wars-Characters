@@ -7,6 +7,7 @@
 <p>Name: <%= @character.name %></p>
 <p>Gender: <%= @character.gender %></p>
 <p>Planet: <%= @character.planet %></p>
+<p>Voters count: <%= @character.votes.size %></p>
 <p>Films: <%= @character.films %></p>
 <p><%= link_to 'Delete character', character_path(@character), data: { turbo_method: :delete } if current_user.admin %></p>
 <p><%= render "/votes/link", character: @character %></p>
