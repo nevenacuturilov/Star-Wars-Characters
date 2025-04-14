@@ -9,13 +9,18 @@
 <p>Planet: <%= @character.planet %></p>
 <p>Films: <%= @character.films %></p>
 <p><%= link_to 'Delete', character_path(@character), data: { turbo_method: :delete } if current_user.admin %></p>
+<p><%= render "/votes/link", character: @character %></p>
 
-<% if @character.votes.exists? %>
+<div id="votes">
   <p>Votes</p>
 
-  <% @character.votes.each do |vote| %>
-    <p><%= vote.value %> by <%= vote.user.username %></p>
+  <% if @character.votes.exists? %>
+    <% @character.votes.each do |vote| %>
+      <%= render vote %>
+    <% end %>
+  <% else %>
+    <p id="none">None</p>
   <% end %>
-<% end %>
+</div>
 
 <p><%= link_to 'Go back', characters_path %></p>
