@@ -1,27 +1,54 @@
-<p>Welcome <%= current_user.email %></p>
-<%= link_to "Sign out", destroy_user_session_path, data: { turbo_method: :delete } %>
-<%= link_to "Populate", populate_characters_path if current_user.admin && !Character.exists? %>
+<h2 class="mb-5">Character <%= @character.name %></h2>
 
-<h1><%= @character.name %> page</h1>
+<div class="my-5">
+  <%= link_to "Go back", characters_path, class: "link-dark" %>
+</div>
 
-<p>Name: <%= @character.name %></p>
-<p>Gender: <%= @character.gender %></p>
-<p>Planet: <%= @character.planet %></p>
-<p>Voters count: <%= @character.votes.size %></p>
-<p>Films: <%= @character.films %></p>
-<p><%= link_to 'Delete character', character_path(@character), data: { turbo_method: :delete } if current_user.admin %></p>
-<p><%= render "/votes/link", character: @character %></p>
+<% if !current_user.admin %>
+  <div class="mb-5">
+    <%= render "/votes/link", character: @character %>
+  </div>
+<% end %>
+
+<h4 class="mb-2">Information: </h4>
+
+<table class="table table-borderless w-50">
+  <tbody>
+    <tr>
+      <th scope="col">Name:</th>
+      <td><%= @character.name&.titleize %></td>
+    </tr>
+    <tr>
+      <th scope="col">Gender:</th>
+      <td><%= @character.gender&.titleize %></td>
+    </tr>
+    <tr>
+      <th scope="col">Planet:</th>
+      <td><%= @character.planet&.titleize %></td>
+    </tr>
+    <tr>
+      <th scope="col">Votes:</th>
+      <td><%= @character.votes.size %></td>
+    </tr>
+    <tr>
+      <th scope="col">Films:</th>
+      <td><%= @character.films.join(", ") %></td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 class="mt-5">Votes</h4>
 
 <div id="votes">
-  <p>Votes</p>
-
   <% if @character.votes.exists? %>
     <% @character.votes.each do |vote| %>
       <%= render vote %>
     <% end %>
   <% else %>
-    <p id="none">None</p>
+    <div id="none" class="ms-2">None</div>
   <% end %>
 </div>
 
-<p><%= link_to 'Go back', characters_path %></p>
+<div class="my-5">
+  <%= link_to "Go back", characters_path, class: "link-dark" %>
+</div>
