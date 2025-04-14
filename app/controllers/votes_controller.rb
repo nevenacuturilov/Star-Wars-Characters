@@ -1,6 +1,6 @@
 class VotesController < ApplicationController
   before_action :set_character
-  before_action :set_vote, only: %i[edit update]
+  before_action :set_vote, except: %i[new create]
 
   def new
     @vote = Vote.new
@@ -29,6 +29,15 @@ class VotesController < ApplicationController
       else
         format.html { render :edit }
       end
+    end
+  end
+
+  def destroy
+    @vote.destroy
+
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to character_path(@character) }
     end
   end
 
