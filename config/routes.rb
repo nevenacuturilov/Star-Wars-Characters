@@ -4,7 +4,7 @@ Rails.application.routes.draw do
   resources :characters, only: [:index, :show, :destroy] do
     get "populate", on: :collection
 
-    resources :votes, except: [:index, :show, :destroy]
+    resources :votes, except: [:index, :show]
   end
   
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
