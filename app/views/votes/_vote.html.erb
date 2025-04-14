@@ -1,18 +1,26 @@
 <%= turbo_frame_tag dom_id(vote) do %>
-  <% if vote.value.present? || vote.comment.present? %>
-    <p>By <%= vote.user.username %></p>
-  <% end %>
-  
-  <% if vote.value.present? %>
-    <p>Vote:</p>
-    <p><%= vote.value %> 
-  <% end %>
+  <ul class="list-group w-25 mb-2">
+    <% if vote.value.present? || vote.comment.present? %>
+      <li class="list-group-item">
+        By <%= vote.user.email %>
+      </li>
+    <% end %>
 
-  <% if vote.comment.present? %>
-    <p>Comment:</p>
-    <%= vote.comment %>
-  <% end %>
+    <% if vote.value.present? %>
+      <li class="list-group-item ps-5">
+        Vote: <%= vote.value %>
+      </li>
+    <% end %>
 
-  <p><%= link_to 'Edit', edit_character_vote_path(@character, vote) %></p>
-  <p><%= link_to 'Delete vote', character_vote_path(@character, vote), data: { turbo_method: :delete } %></p>
+    <% if vote.comment.present? %>
+      <li class="list-group-item ps-5">
+        Comment: <%= vote.comment %>
+      </li>
+    <% end %>
+
+    <li class="list-group-item text-center">
+      <%= link_to "Edit", edit_character_vote_path(@character, vote), class: "btn btn-outline-dark me-5 #{'disabled' if current_user != vote.user }"  %>
+      <%= link_to "Delete", character_vote_path(@character, vote), data: { turbo_method: :delete }, class: "btn btn-danger #{'disabled' if current_user != vote.user }" %>
+    </li>
+  </ul>
 <% end %>

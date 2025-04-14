@@ -1,13 +1,18 @@
-<%= form_for vote, url: url do |form| %>
-  <div class="field">
-    <%= form.label :value %>
-    <%= form.number_field :value, min: 1, max: 10 %>
-  </div>
-  <div class="field">
-    <%= form.label :comment %>
-    <%= form.rich_text_area :comment %>
-  </div>
-  <div class="actions">
-    <%= form.submit "Save" %>
-  </div>
-<% end %>
+<div class="my-3 w-25">
+  <%= form_for vote, url: url, class:  do |form| %>
+    <div class="mb-2">
+      <%= form.label :value, class: "form-label" %>
+      <%= form.number_field :value, min: 1, max: 10, class: "form-control" %>
+    </div>
+
+    <div class="mb-2">
+      <%= form.label :comment, class: "form-label" %>
+      <%= form.rich_text_area :comment, class: "form-control" %>
+    </div>
+
+    <div class="mb-2">
+      <%= form.submit "Save", class: "btn btn-outline-dark me-2" %>
+      <%= link_to "Cancel", character_path(@character), class: "btn btn-dark me-2" %>
+    </div>
+  <% end %>
+</div>

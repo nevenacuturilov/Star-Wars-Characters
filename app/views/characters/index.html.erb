@@ -1,17 +1,38 @@
-<p>Welcome <%= current_user.email %></p>
-<%= link_to "Sign out", destroy_user_session_path, data: { turbo_method: :delete } %>
-<%= link_to "Populate", populate_characters_path if current_user.admin && !Character.exists? %>
+<h2 class="mb-3">Characters</h2>
 
-<h1>Characters page</h1>
-
-<% @characters.each do |character| %>
-  <p>Name: <%= character.name %></p>
-  <p>Gender: <%= character.gender %></p>
-  <p>Planet: <%= character.planet %></p>
-  <p>Films: <%= character.films %></p>
-  <p><%= link_to 'Delete', character_path(character), data: { turbo_method: :delete } if current_user.admin %></p>
-  <p><%= link_to 'See details', character_path(character) %></p>
-  <br />
+<% if current_user.admin %>
+  <div class="text-left mb-3">
+    <%= link_to "Populate", populate_characters_path, class: "btn btn-dark #{ 'disabled' if Character.exists? }" %>
+  </div>
 <% end %>
 
-<%= paginate @characters %>
+<table class="table table-hover table-bordered border-3 border border-dark rounded">
+  <caption class="bg-dark text-right">
+    <%= paginate @characters %>
+  </caption>
+
+  <thead>
+    <tr>
+      <th scope="col">Name</th>
+      <th scope="col">Gender</th>
+      <th scope="col">Planet</th>
+      <th scope="col">Votes</th>
+      <th scope="col"></th>
+    </tr>
+  </thead>
+
+  <tbody class="table-group-divider">
+    <% @characters.each do |character| %>
+      <tr>
+        <td><%= character.name&.titleize %></td>
+        <td><%= character.gender&.titleize  %></td>
+        <td><%= character.planet&.titleize  %></td>
+        <td><%= character.votes.size %></td>
+        <td class="text-center">
+          <%= link_to "See details", character_path(character), class: "btn btn-dark me-5" %>
+          <%= link_to "Delete", character_path(character), data: { turbo_method: :delete }, class: "btn btn-danger" if current_user.admin %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
