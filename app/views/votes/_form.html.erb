@@ -3,6 +3,10 @@
     <%= form.label :value %>
     <%= form.number_field :value, min: 1, max: 10 %>
   </div>
+  <div class="field">
+    <%= form.label :comment %>
+    <%= form.rich_text_area :comment %>
+  </div>
   <div class="actions">
     <%= form.submit "Save" %>
   </div>
