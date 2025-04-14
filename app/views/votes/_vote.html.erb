@@ -1,3 +1,4 @@
 <%= turbo_frame_tag dom_id(vote) do %>
   <p><%= vote.value %> by <%= vote.user.username %></p>
+  <p><%= link_to 'Edit', edit_character_vote_path(@character, vote) %></p>
 <% end %>
