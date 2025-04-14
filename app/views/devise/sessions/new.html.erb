@@ -1,19 +1,27 @@
-<h2>Log in</h2>
+<div class="card mt-5 w-50">
+  <div class="card-body bg-light border border-2 border-dark rounded">
+    <h2 class="mb-5">Log in</h2>
 
-<%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true %>
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |form| %>
+      <div class="mb-3">
+        <%= form.label :email, class: "form-label" %>
+        <%= form.email_field :email, class: "form-control", autofocus: true %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :password, class: "form-label" %>
+        <%= form.password_field :password, class: "form-control" %>
+      </div>
+
+      <div class="mb-5">
+        <%= form.submit "Log in", class: "btn btn-dark" %>
+      </div>
+    <% end %>
+
+    <div class="mb-3 ms-1">
+      <% if devise_mapping.registerable? && controller_name != "registrations" %>
+        <%= link_to "Sign up", new_registration_path(resource_name), class: "link-dark" %>
+      <% end %>
+    </div>
   </div>
-
-  <div class="field">
-    <%= f.label :password %><br />
-    <%= f.password_field :password %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Log in" %>
-  </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+</div>
