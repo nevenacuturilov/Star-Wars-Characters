@@ -1,5 +1,6 @@
 class VotesController < ApplicationController
   before_action :set_character
+  before_action :set_vote, only: %i[edit update]
 
   def new
     @vote = Vote.new
@@ -18,6 +19,19 @@ class VotesController < ApplicationController
     end
   end
 
+  def edit; end
+
+  def update
+    respond_to do |format|
+      if @vote.update(vote_params)
+        format.turbo_stream
+        format.html { redirect_to character_path(@character) }
+      else
+        format.html { render :edit }
+      end
+    end
+  end
+
   private
 
   def vote_params
@@ -26,5 +40,9 @@ class VotesController < ApplicationController
 
   def set_character
     @character = Character.find(params[:character_id])
+  end
+
+  def set_vote
+    @vote = Vote.find(params[:id])
   end
 end
