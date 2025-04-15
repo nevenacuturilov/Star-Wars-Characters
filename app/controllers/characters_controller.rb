@@ -1,5 +1,5 @@
 class CharactersController < ApplicationController
-  before_action :get_character, except: :index
+  before_action :get_character, except: [:index, :populate]
   
   def index
     @characters = Character.all.page(params[:page])
