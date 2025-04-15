@@ -70,6 +70,9 @@ group :development, :test do
 
   # Set of gems containing strategies for cleaning your database in Ruby
   gem 'database_cleaner'
+
+  # Tool used for automated acceptance testing
+  gem 'cucumber-rails'
 end
 
 group :development do
