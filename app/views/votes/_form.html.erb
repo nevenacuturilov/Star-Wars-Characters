@@ -11,6 +11,11 @@
     </div>
 
     <div class="mb-2">
+      <%= form.label :icon, class: "form-label" %>
+      <%= form.file_field :icon, accept: "image/jpeg, image/png", class: "form-control" %>
+    </div>
+
+    <div class="mb-2">
       <%= form.submit "Save", class: "btn btn-outline-dark me-2" %>
       <%= link_to "Cancel", character_path(@character), class: "btn btn-dark me-2" %>
     </div>

@@ -1,6 +1,6 @@
 <%= turbo_frame_tag dom_id(vote) do %>
   <ul class="list-group w-25 mb-2">
-    <% if vote.value.present? || vote.comment.present? %>
+    <% if vote.value.present? || vote.comment.present? || vote.icon.attached? %>
       <li class="list-group-item">
         By <%= vote.user.email %>
       </li>
@@ -15,6 +15,12 @@
     <% if vote.comment.present? %>
       <li class="list-group-item ps-5">
         Comment: <%= vote.comment %>
+      </li>
+    <% end %>
+
+    <% if vote.icon.attached? %>
+      <li class="list-group-item ps-5">
+        Image: <%= image_tag(vote.icon, size: "20") %>
       </li>
     <% end %>
 
