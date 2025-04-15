@@ -61,6 +61,15 @@ group :development, :test do
 
   # Shim to load environment variables
   gem "dotenv-rails"
+
+  # Integrates the RSpec testing framework with Ruby on Rails
+  gem 'rspec-rails', '~> 7.0.0'
+
+  # Library for setting up and creating test data 
+  gem 'factory_bot_rails'
+
+  # Set of gems containing strategies for cleaning your database in Ruby
+  gem 'database_cleaner'
 end
 
 group :development do
