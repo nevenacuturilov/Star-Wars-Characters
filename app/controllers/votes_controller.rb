@@ -1,13 +1,14 @@
 class VotesController < ApplicationController
   before_action :set_character
   before_action :set_vote, except: %i[new create]
+  before_action :authorize_vote
 
   def new
     @vote = Vote.new
   end
 
   def create
-    @vote = @character.votes.new(vote_params.merge({ user: current_user }))
+    @vote = current_user.votes.new(vote_params).merge({ character: @character })
 
     respond_to do |format|
       if @vote.save
@@ -52,6 +53,14 @@ class VotesController < ApplicationController
   end
 
   def set_vote
-    @vote = Vote.find(params[:id])
+    @vote = current_user.votes.find(params[:id])
+  end
+
+  def authorize_vote
+    if params[:action] == "new" || params[:action] == "create"
+      authorize Vote
+    else
+      authorize @vote
+    end
   end
 end
