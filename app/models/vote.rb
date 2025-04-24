@@ -11,4 +11,11 @@ class Vote < ApplicationRecord
 
     character.update(voters_count: (voters_count || 0) + 1)
   end
+
+  after_destroy do |vote|
+    character = vote.character
+    voters_count = character.voters_count
+
+    character.update(voters_count: (voters_count || 0) - 1)
+  end
 end
