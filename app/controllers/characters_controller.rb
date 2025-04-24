@@ -1,6 +1,7 @@
 class CharactersController < ApplicationController
   before_action :get_character, except: [:index, :populate]
-  
+  before_action :authorize_character
+
   def index
     @characters = Character.all.page(params[:page])
   end
@@ -21,5 +22,13 @@ class CharactersController < ApplicationController
 
   def get_character
     @character = Character.find(params[:id])
+  end
+
+  def authorize_character
+    if params[:action] == "index" || params[:action] == "populate"
+      authorize Character
+    else
+      authorize @character
+    end
   end
 end
