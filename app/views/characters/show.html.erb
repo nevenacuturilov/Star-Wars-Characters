@@ -4,11 +4,9 @@
   <%= link_to "Go back", characters_path, class: "link-dark" %>
 </div>
 
-<% if !current_user.admin %>
-  <div class="mb-5">
-    <%= render "/votes/link", character: @character %>
-  </div>
-<% end %>
+<div class="mb-5">
+  <%= render "/votes/link", character: @character %>
+</div>
 
 <h4 class="mb-2">Information: </h4>
 

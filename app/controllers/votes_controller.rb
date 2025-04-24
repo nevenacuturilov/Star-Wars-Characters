@@ -8,7 +8,7 @@ class VotesController < ApplicationController
   end
 
   def create
-    @vote = current_user.votes.new(vote_params).merge({ character: @character })
+    @vote = current_user.votes.new(vote_params.merge({ character: @character }))
 
     respond_to do |format|
       if @vote.save
@@ -57,7 +57,7 @@ class VotesController < ApplicationController
   end
 
   def authorize_vote
-    if params[:action] == "new" || params[:action] == "create"
+    if %w[new create].include?(params[:action])
       authorize Vote
     else
       authorize @vote

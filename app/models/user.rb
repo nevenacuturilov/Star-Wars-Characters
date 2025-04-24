@@ -4,6 +4,6 @@ class User < ApplicationRecord
   has_many :votes
 
   after_initialize do |user|
-    user.username = user.email.split("@")[0]
+    user.username = user.email.partition("@").first
   end
 end

@@ -9,10 +9,6 @@ class Vote < ApplicationRecord
     character = vote.character
     voters_count = character.voters_count
 
-    if voters_count == nil
-      character.update(voters_count: 1)
-    else
-      character.update(voters_count: character.voters_count + 1)
-    end
+    character.update(voters_count: (voters_count || 0) + 1)
   end
 end
