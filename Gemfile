@@ -75,7 +75,7 @@ group :development, :test do
   gem 'database_cleaner'
 
   # Tool used for automated acceptance testing
-  gem 'cucumber-rails'
+  gem 'cucumber-rails', require: false
 end
 
 group :development do
@@ -87,4 +87,7 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
+
+  # A set of RSpec matchers for testing Pundit authorisation policies
+  gem 'pundit-matchers'
 end

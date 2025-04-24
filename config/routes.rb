@@ -1,10 +1,10 @@
 Rails.application.routes.draw do
   devise_for :users, controllers: { sessions: 'users/sessions', registrations: 'users/registrations' }
 
-  resources :characters, only: [:index, :show, :destroy] do
+  resources :characters, only: %i[index show destroy] do
     get "populate", on: :collection
 
-    resources :votes, except: [:index, :show]
+    resources :votes, except: %i[index show]
   end
   
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

@@ -1,5 +1,5 @@
 class CharactersController < ApplicationController
-  before_action :get_character, except: [:index, :populate]
+  before_action :get_character, except: %i[index populate]
   before_action :authorize_character
 
   def index
@@ -14,7 +14,7 @@ class CharactersController < ApplicationController
   end
 
   def populate
-    SwapiService.new.call
+    SwapiService.new.call if !Character.exists? 
     redirect_to characters_path
   end
 
@@ -25,7 +25,7 @@ class CharactersController < ApplicationController
   end
 
   def authorize_character
-    if params[:action] == "index" || params[:action] == "populate"
+    if %w[index populate].include?(params[:action])
       authorize Character
     else
       authorize @character

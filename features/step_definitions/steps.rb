@@ -3,7 +3,7 @@ When(/^I go to the site$/) do
 end
 
 Then(/^I should be on the login page$/) do
-  expect(page).to have_content("Log in")
+  expect(page).to have_content("Sign in")
   expect(page).to have_content("Email")
   expect(page).to have_content("Password")
 end
