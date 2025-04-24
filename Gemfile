@@ -75,7 +75,7 @@ group :development, :test do
   gem 'database_cleaner'
 
   # Tool used for automated acceptance testing
-  gem 'cucumber-rails'
+  gem 'cucumber-rails', require: false
 end
 
 group :development do
