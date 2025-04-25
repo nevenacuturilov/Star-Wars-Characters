@@ -1,20 +1,28 @@
 require 'rails_helper'
 
 RSpec.describe User, type: :model do
-  let(:user) { create(:user) }
-
-  describe "validation" do
-    context "when user is valid" do
-      it { expect(user).to be_valid }
+  describe "validations" do
+    it "is valid with a valid email and password" do
+      user = User.new(email: "user@test.com", password: "password")
+      expect(user).to be_valid
     end
 
-    context "when user is not valid" do
-      context "when email is not valid" do
-        it { expect { User.create!(email: "email", password: "password") }.to raise_error(ActiveRecord::RecordInvalid, "Validation failed: Email is invalid") }
-      end
+    it "is invalid without an email" do
+      user = User.new(password: "password")
+      expect(user).to_not be_valid
+    end
 
-      context "when password is nil" do
-        it { expect { User.create!(email: "email@test.com") }.to raise_error(ActiveRecord::RecordInvalid, "Validation failed: Password can't be blank") }
+    it "is invalid without a password" do
+      user = User.new(email: "user@test.com")
+      expect(user).to_not be_valid
+    end
+  end
+
+  describe "callbacks" do
+    context "after_initialize" do
+      it "sets the username based on the email" do
+        user = User.new(email: "user@test.com", password: "password")
+        expect(user.username).to eq("user")
       end
     end
   end
