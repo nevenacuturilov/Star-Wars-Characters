@@ -1,5 +1,5 @@
 <div class="my-3 w-25">
-  <%= form_for vote, url: url, class:  do |form| %>
+  <%= form_for vote, url: url do |form| %>
     <div class="mb-2">
       <%= form.label :value, class: "form-label" %>
       <%= form.number_field :value, min: 1, max: 10, class: "form-control" %>

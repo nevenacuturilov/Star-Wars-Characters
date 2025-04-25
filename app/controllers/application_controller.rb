@@ -7,9 +7,9 @@ class ApplicationController < ActionController::Base
   include Pundit::Authorization
 
   rescue_from Pundit::NotAuthorizedError, with: :not_authorized
- 
+
   private
- 
+
   def not_authorized
     redirect_to characters_path
   end
