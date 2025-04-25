@@ -5,7 +5,7 @@ class Vote < ApplicationRecord
   has_rich_text :comment
   has_one_attached :icon
 
-  after_save do |vote|
+  after_create do |vote|
     character = vote.character
     voters_count = character.voters_count
 
