@@ -90,4 +90,7 @@ group :test do
 
   # A set of RSpec matchers for testing Pundit authorisation policies
   gem 'pundit-matchers'
+
+  # Library for stubbing and setting expectations on HTTP requests in Ruby
+  gem 'webmock'
 end
