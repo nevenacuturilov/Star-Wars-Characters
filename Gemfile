@@ -66,7 +66,7 @@ group :development, :test do
   gem "dotenv-rails"
 
   # Integrates the RSpec testing framework with Ruby on Rails
-  gem 'rspec-rails', '~> 7.0.0'
+  gem 'rspec-rails', '~> 8.0.1'
 
   # Library for setting up and creating test data 
   gem 'factory_bot_rails'
